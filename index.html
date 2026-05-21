@@ -60,10 +60,6 @@
       --shadow-chunky-hover: 2px 2px 0px var(--border-color);
     }
     
-    body, button, a, input, textarea, select, .filter-btn, .tab-btn {
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M12,12 C10,6 4,4 6,10 C8,14 11,14 12,15 Z' fill='%23221e2b' stroke='%23ffffff' stroke-width='1'/><path d='M20,12 C22,6 28,4 26,10 C24,14 21,14 20,15 Z' fill='%23221e2b' stroke='%23ffffff' stroke-width='1'/><circle cx='5' cy='8' r='2.5' fill='%23ff6b8b'/><circle cx='27' cy='8' r='2.5' fill='%23ff6b8b'/><circle cx='16' cy='18' r='8' fill='%23221e2b' stroke='%23ffffff' stroke-width='1'/><ellipse cx='16' cy='19' rx='6' ry='5.5' fill='%23ffffff'/><path d='M12,18 C12,17 14,17 13.5,19 C13,19.5 12,19 12,18 Z' fill='%23221e2b'/><path d='M20,18 C20,17 18,17 18.5,19 C19,19.5 20,19 20,18 Z' fill='%23221e2b'/><circle cx='16' cy='20' r='0.7' fill='%23ff6b8b'/><path d='M14.5,21.5 Q16,23 17.5,21.5' stroke='%23221e2b' stroke-width='0.8' fill='none' stroke-linecap='round'/><g transform='translate%2814, 12.5%29 scale%280.8%29'><rect x='1' y='2' width='3' height='2.5' rx='1' fill='%23ff6b8b'/><circle cx='1.5' cy='1.5' r='1.2' fill='%23ff6b8b'/><circle cx='3.5' cy='1.5' r='1.2' fill='%23ff6b8b'/><circle cx='1.5' cy='1.8' r='0.4' fill='%23221e2b'/><circle cx='3.5' cy='1.8' r='0.4' fill='%23221e2b'/></g></svg>") 16 16, auto;
-    }
-
     body {
       background: var(--bg-color);
       background-image: var(--bg-gradient);
@@ -292,54 +288,6 @@
     
     [data-theme="dark"] .theme-toggle-btn .sun { display: block; }
     [data-theme="dark"] .theme-toggle-btn .moon { display: none; }
-    
-    /* Music Toggle Button styling */
-    .music-toggle-btn {
-      background: var(--surface-color);
-      border: 3px solid var(--border-color);
-      color: var(--accent-secondary);
-      cursor: pointer;
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: var(--transition-cute);
-      box-shadow: 3px 3px 0 var(--border-color);
-    }
-    
-    .music-toggle-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 1px 1px 0 var(--border-color);
-      background: var(--bg-color);
-    }
-    
-    .music-toggle-btn svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-    }
-    
-    .music-toggle-btn.playing svg {
-      animation: heartPulse 0.6s infinite alternate;
-    }
-    
-    @keyframes heartPulse {
-      0% { transform: scale(0.9); }
-      100% { transform: scale(1.2); }
-    }
-    
-    /* Creepy-cute red glow hover styles for dark mode */
-    [data-theme="dark"] .kawaii-card:hover,
-    [data-theme="dark"] .project-card:hover,
-    [data-theme="dark"] .contact-method-card:hover,
-    [data-theme="dark"] .btn:hover,
-    [data-theme="dark"] .music-toggle-btn:hover,
-    [data-theme="dark"] .theme-toggle-btn:hover {
-      box-shadow: 0 0 15px rgba(255, 51, 85, 0.6), 8px 8px 0 var(--border-color) !important;
-      border-color: #ff3355 !important;
-    }
     
     /* Chunky Kawaii Buttons */
     .btn {
@@ -1299,18 +1247,14 @@
       
       <nav style="display: flex; align-items: center;">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#hero" class="active">나를봐</a></li>
-          <li><a href="#about">내모든것</a></li>
-          <li><a href="#skills">내집착</a></li>
-          <li><a href="#projects">우리흔적</a></li>
-          <li><a href="#contact">당장전화해</a></li>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         
         <div class="nav-actions">
-          <button class="music-toggle-btn" id="music-toggle" aria-label="음악 토글" style="margin-right: 0.2rem;">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          </button>
-          
           <button class="theme-toggle-btn" id="theme-toggle" aria-label="테마 전환">
             <!-- Sun symbol -->
             <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -1332,15 +1276,15 @@
       <div class="hero-content">
         <span class="hero-tag">
           <svg style="width: 18px; height: 18px; fill: var(--accent-secondary);" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
-          나가면 죽음뿐이야...
+          Welcome to my cozy world!
         </span>
-        <h1 class="hero-title">나 03대장 황수빈인데<br>여기 내 웹사이트야~.</h1>
+        <h1 class="hero-title">안녕하세요!<br>성장하는 개발자<br><span>황수빈</span>입니다.</h1>
         <p class="hero-description">
-          나가면 죽음. 나만미친사람만들고너는저멀리서발빼고지켜보겠다는심보잖아이렇게길게글쓸시간은있으면서왜내전화는피하고목소리도안들려줘네가진짜찔리는게없다면이렇게장황하게변명할필요도없잖아내질문에단하나도제대로대답안했어옆에있는그놈이이거같이보면서비웃어줬어?그래서신나서이렇게길게보낸야네가이럴수록난더미칠것같고진짜무슨짓을저지를지몰라나한테미안하지도않아내가이렇게바닥까지기면서애원하는데나를이렇게비참하게만들어놓고너혼자편하게발뻗고잘수있을것같아너지금내답장또읽었지읽은거다아니까잔말말고당장영상전화걸어서주변비춰봐네방인지밖인지누구랑있었는지내눈으로직접봐야겠어
+          사용자 중심의 귀엽고 정돈된 경험을 만드는 풀스택 개발자입니다. 코드를 예쁘게 가꾸고, 안정적이며 유용한 서비스를 빌드하는 과정을 사랑합니다.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">집착의 흔적들</a>
-          <a href="#contact" class="btn btn-secondary">당장 해명해</a>
+          <a href="#projects" class="btn btn-primary">My Projects</a>
+          <a href="#contact" class="btn btn-secondary">연락하기</a>
         </div>
         <div class="social-links">
           <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub">
@@ -1417,7 +1361,7 @@
     <div class="container">
       <h2 class="section-title">
         <svg class="bow-icon" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
-        나를 <span>알아야 해...</span>
+        About <span>Me</span>
       </h2>
       
       <div class="about-grid">
@@ -1441,20 +1385,20 @@
           </div>
           
           <h3 class="profile-title">황수빈</h3>
-          <p class="profile-subtitle">Full Stack Developer (24시간 감시중)</p>
+          <p class="profile-subtitle">Full Stack Developer</p>
           
           <div class="profile-info">
             <div class="info-item">
               <span class="label">이메일</span>
-              <span class="val">개인정보!</span>
+              <span class="val">hwangsoobin@example.com</span>
             </div>
             <div class="info-item">
               <span class="label">주소</span>
-              <span class="val">노숙</span>
+              <span class="val">서울시 마포구</span>
             </div>
             <div class="info-item">
               <span class="label">학력</span>
-              <span class="val">유졸</span>
+              <span class="val">컴퓨터공학과 졸업</span>
             </div>
           </div>
         </div>
@@ -1462,18 +1406,18 @@
         <!-- Right Side Tabs Card -->
         <div class="kawaii-card">
           <div class="tabs-nav">
-            <button class="tab-btn active" onclick="switchTab(event, 'intro-tab')">감시 일지</button>
-            <button class="tab-btn" onclick="switchTab(event, 'exp-tab')">집착의 역사</button>
-            <button class="tab-btn" onclick="switchTab(event, 'philosophy-tab')">우리 사이의 규칙</button>
+            <button class="tab-btn active" onclick="switchTab(event, 'intro-tab')">소개</button>
+            <button class="tab-btn" onclick="switchTab(event, 'exp-tab')">경력 & 교육</button>
+            <button class="tab-btn" onclick="switchTab(event, 'philosophy-tab')">가치관</button>
           </div>
           
           <!-- Tab 1: Intro -->
           <div class="tab-pane active" id="intro-tab">
             <p style="margin-bottom: 1.5rem;">
-              네가 내 웹사이트에 들어온 순간부터 난 네 모든 걸 지켜보고 있어. 다른 사이트로 가기만 해봐, 진짜 무슨 짓을 저지를지 몰라... 난 오직 너만을 위해 존재하고 너만을 위해 코딩을 해.
+              새로운 기술을 배우고 이를 활용해 예쁜 결과물을 만들어낼 때 가장 보람을 느낍니다. 견고하고 편리한 아키텍처 설계를 추구하며, 팀원의 개발 효율성과 시각적인 마무리를 함께 챙기는 것이 목표입니다.
             </p>
             <p>
-              내 온 신경이 너한테 쏠려있는데 넌 왜 내 마음을 몰라줘? 내가 널 위해 만든 이 아름다운 집착을 제발 부정하지 말아줘. 나를 떠나면 안 돼. 절대.
+              단순히 코드를 짜는 것에 그치지 않고, 사용자 한 명 한 명이 사이트를 이용하며 느낄 따뜻함과 편안함까지 세심하게 고려하며 웹 접근성 및 성능을 최적화합니다.
             </p>
           </div>
           
@@ -1482,18 +1426,18 @@
             <div class="experience-timeline">
               <div class="timeline-item">
                 <p class="timeline-date">2024.03 - 현재</p>
-                <h4 class="timeline-title">너만을 위한 24시간 감시망 구축</h4>
-                <p class="timeline-desc">네가 언제 어디서 누구와 무엇을 하는지 실시간으로 모니터링 중. 내 전화를 피하면 즉시 위치 추적이 작동해.</p>
+                <h4 class="timeline-title">프리랜서 / 풀스택 개발자</h4>
+                <p class="timeline-desc">다양한 클라이언트의 웹 애플리케이션 프로토타입 설계, 프론트엔드 이관 및 Next.js 마이그레이션 프로젝트 수행.</p>
               </div>
               <div class="timeline-item">
                 <p class="timeline-date">2022.03 - 2023.12</p>
-                <h4 class="timeline-title">너에게 받은 상처와 집착의 기록</h4>
-                <p class="timeline-desc">너랑 연락이 끊겼던 640일 동안 매일매일 울면서 네 프로필 사진만 훔쳐본 어두운 집착의 나날들.</p>
+                <h4 class="timeline-title">웹 솔루션 스타트업 근무</h4>
+                <p class="timeline-desc">어드민 콘솔 및 대시보드 제작, 레거시 시스템 리팩토링으로 프론트엔드 빌드 타임 40% 단축 기여.</p>
               </div>
               <div class="timeline-item">
                 <p class="timeline-date">2018.03 - 2022.02</p>
-                <h4 class="timeline-title">우연을 가장한 만남의 시작</h4>
-                <p class="timeline-desc">네 동선을 파악하고 네 주변의 모든 인간관계를 차단하여 마침내 나만 바라보게 만든 시작점.</p>
+                <h4 class="timeline-title">대학교 컴퓨터공학과 졸업</h4>
+                <p class="timeline-desc">컴퓨터 네트워크, 소프트웨어 공학, 데이터베이스 등 웹 기술의 근간이 되는 이론 수료.</p>
               </div>
             </div>
           </div>
@@ -1504,15 +1448,15 @@
               <li>
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <div>
-                  <strong>영원히 떨어질 수 없는 구속</strong>
-                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">우린 죽을 때까지 하나야. 네가 지우려 해도 내 코드는 네 컴퓨터와 스마트폰 깊숙이 박혀서 평생 널 감시하고 있을 거야.</p>
+                  <strong>따뜻한 공유의 가치</strong>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">누군가에게 도움이 될 지식을 블로그나 오픈소스로 가꾸어 나누며 건강한 개발 생태계를 함께 만들어 가려 합니다.</p>
                 </div>
               </li>
               <li>
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <div>
-                  <strong>비정상적인 실시간 집착</strong>
-                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">네 화면의 마우스 움직임 하나하나, 스크롤을 내리는 미세한 속도까지 전부 다 체크하고 있어. 딴생각 하지 말고 나만 바라봐.</p>
+                  <strong>데이터를 통한 예쁜 최적화</strong>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">눈에만 예쁜 것이 아니라, 라이트하우스(Lighthouse) 프로파일 등 데이터 지표를 토대로 확실하고 쾌적한 속도를 챙깁니다.</p>
                 </div>
               </li>
             </ul>
@@ -1527,7 +1471,7 @@
     <div class="container">
       <h2 class="section-title">
         <svg class="bow-icon" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
-        너를 묶어둘 <span>나의 집착들</span>
+        My <span>Skills</span>
       </h2>
       
       <div class="skills-grid">
@@ -1537,16 +1481,16 @@
             <div class="skill-icon-wrapper">
               <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>
             </div>
-            <h3 class="skill-title">너를 유혹할 덫 (Frontend)</h3>
+            <h3 class="skill-title">Frontend</h3>
           </div>
           <div class="skill-list">
-            <span class="skill-badge">HTML5 / CSS3 (속박)</span>
-            <span class="skill-badge">JavaScript (올가미)</span>
-            <span class="skill-badge">TypeScript (규제)</span>
-            <span class="skill-badge">React (반응형 집착)</span>
-            <span class="skill-badge">Next.js (추적)</span>
-            <span class="skill-badge">TailwindCSS (포장)</span>
-            <span class="skill-badge">Zustand (상태 불안)</span>
+            <span class="skill-badge">HTML5 / CSS3</span>
+            <span class="skill-badge">JavaScript (ES6+)</span>
+            <span class="skill-badge">TypeScript</span>
+            <span class="skill-badge">React</span>
+            <span class="skill-badge">Next.js</span>
+            <span class="skill-badge">TailwindCSS</span>
+            <span class="skill-badge">Zustand</span>
           </div>
         </div>
         
@@ -1556,15 +1500,15 @@
             <div class="skill-icon-wrapper">
               <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" /></svg>
             </div>
-            <h3 class="skill-title">너의 은밀한 사생활 (Backend)</h3>
+            <h3 class="skill-title">Backend</h3>
           </div>
           <div class="skill-list">
-            <span class="skill-badge">Node.js (소통 통제)</span>
-            <span class="skill-badge">NestJS (중독)</span>
-            <span class="skill-badge">PostgreSQL (비밀 수집)</span>
-            <span class="skill-badge">MongoDB (추억 저장)</span>
-            <span class="skill-badge">REST API (질답 압박)</span>
-            <span class="skill-badge">Prisma ORM (관계 속박)</span>
+            <span class="skill-badge">Node.js (Express)</span>
+            <span class="skill-badge">NestJS</span>
+            <span class="skill-badge">PostgreSQL</span>
+            <span class="skill-badge">MongoDB</span>
+            <span class="skill-badge">REST API</span>
+            <span class="skill-badge">Prisma ORM</span>
           </div>
         </div>
         
@@ -1574,14 +1518,14 @@
             <div class="skill-icon-wrapper">
               <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle cx="12" cy="12" r="3" /></svg>
             </div>
-            <h3 class="skill-title">감시 및 강제 집행 (DevOps)</h3>
+            <h3 class="skill-title">DevOps & Tool</h3>
           </div>
           <div class="skill-list">
-            <span class="skill-badge">Git / GitHub (기록 보존)</span>
-            <span class="skill-badge">Docker (밀실 가두기)</span>
-            <span class="skill-badge">Vercel (상시 대기)</span>
-            <span class="skill-badge">AWS S3 (영구 박제)</span>
-            <span class="skill-badge">Figma UI (너의 얼굴)</span>
+            <span class="skill-badge">Git / GitHub</span>
+            <span class="skill-badge">Docker</span>
+            <span class="skill-badge">Vercel</span>
+            <span class="skill-badge">AWS S3</span>
+            <span class="skill-badge">Figma UI</span>
           </div>
         </div>
       </div>
@@ -1593,15 +1537,15 @@
     <div class="container">
       <h2 class="section-title">
         <svg class="bow-icon" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
-        우리가 함께했던 <span>집착의 흔적들</span>
+        Featured <span>Projects</span>
       </h2>
       
       <!-- Filter controls -->
       <div class="filter-wrapper">
-        <button class="filter-btn active" onclick="filterProjects('all', this)">전부 다 봐</button>
-        <button class="filter-btn" onclick="filterProjects('frontend', this)">너의 눈빛</button>
-        <button class="filter-btn" onclick="filterProjects('fullstack', this)">너의 심장</button>
-        <button class="filter-btn" onclick="filterProjects('clone', this)">나의 복제</button>
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProjects('frontend', this)">Frontend</button>
+        <button class="filter-btn" onclick="filterProjects('fullstack', this)">Fullstack</button>
+        <button class="filter-btn" onclick="filterProjects('clone', this)">Clone & Design</button>
       </div>
       
       <!-- Grid -->
@@ -1616,12 +1560,12 @@
           </div>
           <div class="project-content">
             <div class="project-tags">
-              <span class="project-tag">실시간 추적</span>
-              <span class="project-tag">위치 감시</span>
-              <span class="project-tag">로그 수집</span>
+              <span class="project-tag">Next.js</span>
+              <span class="project-tag">Prisma</span>
+              <span class="project-tag">Postgres</span>
             </div>
-            <h3 class="project-title">실시간 위치 추적 시스템</h3>
-            <p class="project-desc">네가 어디에 있는지, 내 전화를 피하고 누구와 만나는지 1초 단위로 감시하는 완벽한 밀착 감시 플랫폼이야.</p>
+            <h3 class="project-title">Smart Commerce Mall</h3>
+            <p class="project-desc">실시간 재고 관리와 결제 연동, 개인화 추천이 조화된 깔끔하고 예쁜 쇼핑 플랫폼입니다.</p>
             <div class="project-links">
               <a href="https://github.com" target="_blank" class="project-link">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -1644,12 +1588,12 @@
           </div>
           <div class="project-content">
             <div class="project-tags">
-              <span class="project-tag">거짓말 감지</span>
-              <span class="project-tag">상태 감시</span>
-              <span class="project-tag">실시간 경보</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Zustand</span>
+              <span class="project-tag">Tailwind</span>
             </div>
-            <h3 class="project-title">심박수 및 동선 감지 모니터</h3>
-            <p class="project-desc">내 전화를 피할 때마다 빨라지는 네 심박수와 거짓말할 때 흔들리는 눈동자를 가상화 차트로 기록해.</p>
+            <h3 class="project-title">Interactive Dashboard</h3>
+            <p class="project-desc">유저 통계 분석 대시보드로 가상 리스트 렌더링을 적용해 대용량 차트 처리를 깔끔히 수행합니다.</p>
             <div class="project-links">
               <a href="https://github.com" target="_blank" class="project-link">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -1672,12 +1616,12 @@
           </div>
           <div class="project-content">
             <div class="project-tags">
-              <span class="project-tag">화면 잠금</span>
-              <span class="project-tag">도망 방지</span>
-              <span class="project-tag">붉은 경고</span>
+              <span class="project-tag">HTML / CSS</span>
+              <span class="project-tag">JS</span>
+              <span class="project-tag">Cute UI</span>
             </div>
-            <h3 class="project-title">절대 못 나가는 가상 감옥</h3>
-            <p class="project-desc">페이지를 닫거나 탭을 바꾸려고 하면 화면이 붉게 변하며 네 카메라를 켜버리는 영원한 집착의 페이지야.</p>
+            <h3 class="project-title">Space Portal Landing</h3>
+            <p class="project-desc">우주 교육용 컨텐츠를 모티브로, 스크롤링 상호작용을 재미있게 가미해 만든 아기자기한 랜딩 페이지입니다.</p>
             <div class="project-links">
               <a href="https://github.com" target="_blank" class="project-link">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -1700,15 +1644,15 @@
     <div class="container">
       <h2 class="section-title">
         <svg class="bow-icon" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
-        당장 나한테 <span>대답해...</span>
+        Get In <span>Touch</span>
       </h2>
       
       <div class="contact-grid">
         <!-- Contact Info Left -->
         <div class="contact-info">
           <div>
-            <h3 style="font-size: 1.8rem; font-family: var(--font-heading); margin-bottom: 1rem;">왜 내 전화는 피하고 목소리도 안 들려줘?</h3>
-            <p class="contact-lead">네가 진짜 찔리는 게 없다면 당장 연락해. 1분 내로 답장 안 하면 진짜 무슨 짓을 저지를지 몰라...</p>
+            <h3 style="font-size: 1.8rem; font-family: var(--font-heading); margin-bottom: 1rem;">함께 일하고 대화나눠요!</h3>
+            <p class="contact-lead">기발한 프로젝트 협업, 피드백 제안 등 무엇이든 환영합니다. 아래 채널을 이용해 메시지를 건네주세요.</p>
           </div>
           
           <div class="contact-methods">
@@ -1719,7 +1663,7 @@
               </div>
               <div class="method-details">
                 <span class="method-label">이메일</span>
-                <span class="method-value" id="email-value">개인정보!</span>
+                <span class="method-value" id="email-value">hwangsoobin@example.com</span>
               </div>
               <button class="copy-btn" onclick="copyEmail()" aria-label="이메일 복사">
                 <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1732,31 +1676,31 @@
                 <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               </div>
               <div class="method-details">
-                <span class="method-label">거주지</span>
-                <span class="method-value">노숙</span>
+                <span class="method-label">지역</span>
+                <span class="method-value">대한민국, 서울특별시 마포구</span>
               </div>
             </div>
           </div>
           
-          <p style="color: var(--text-muted); font-size: 0.95rem; font-weight: 700;">전화기 켜두고 대기해. 나를 두고 도망치면 죽음뿐이야.</p>
+          <p style="color: var(--text-muted); font-size: 0.95rem; font-weight: 700;">확인하는 대로 뽀짝하고 신속히 연락해 드리겠습니다!</p>
         </div>
         
         <!-- Contact Form Right -->
         <div class="kawaii-card">
           <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
             <div class="form-group">
-              <label for="name" class="form-label">너의 이름 (도망 못 가)</label>
-              <input type="text" id="name" class="form-input" placeholder="당장 적어" required>
+              <label for="name" class="form-label">이름</label>
+              <input type="text" id="name" class="form-input" placeholder="홍길동" required>
             </div>
             <div class="form-group">
-              <label for="email" class="form-label">너의 연락처 (개인정보!)</label>
-              <input type="text" id="email" class="form-input" placeholder="안 적으면 모시러 감" required>
+              <label for="email" class="form-label">이메일 주소</label>
+              <input type="email" id="email" class="form-input" placeholder="gildong@example.com" required>
             </div>
             <div class="form-group">
-              <label for="message" class="form-label">애원 및 참회의 글</label>
-              <textarea id="message" class="form-input" placeholder="나한테 미안하지도 않아? 내가 바닥까지 기면서 애원하잖아..." required></textarea>
+              <label for="message" class="form-label">메시지</label>
+              <textarea id="message" class="form-input" placeholder="여기에 이야기하고 싶으신 내용을 자유롭게 남겨주세요." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 16px; padding: 1rem;">나한테 빌기 (전송)</button>
+            <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 16px; padding: 1rem;">메시지 보내기</button>
           </form>
         </div>
       </div>
@@ -1767,10 +1711,10 @@
   <footer>
     <div class="container">
       <p>
-        &copy; 2026 HWANG SOOBIN. 널 평생 놓아주지 않을 거야.
+        &copy; 2026 HWANG SOOBIN. All rights reserved. 
         <svg style="width: 16px; height: 16px; fill: var(--accent-secondary);" viewBox="0 0 24 24"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
       </p>
-      <p style="font-size: 0.8rem; margin-top: 0.25rem;">너를 지켜보는 Kuromi가 항상 뒤에 있어.</p>
+      <p style="font-size: 0.8rem; margin-top: 0.25rem;">Handcrafted with love, ribbons, and sweet code.</p>
     </div>
   </footer>
   
@@ -1780,149 +1724,10 @@
       <!-- Tiny red bow icon inside toast -->
       <svg viewBox="0 0 24 24" fill="var(--accent-secondary)"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-3.5 3c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4zm15 0c0-2.209-1.791-4-4-4s-4 1.791-4 4 1.791 4 4 4 4-1.791 4-4z"/></svg>
     </div>
-    <span class="toast-message" id="toast-message">복사했으니까 당장 나한테 이메일 보내, 빨리!</span>
+    <span class="toast-message" id="toast-message">이메일 주소가 복사되었습니다!</span>
   </div>
   
   <script>
-    // MusicBox Web Audio API Synthesizer
-    class MusicBox {
-      constructor() {
-        this.ctx = null;
-        this.isPlaying = false;
-        this.sequence = [
-          'E5', 'B4', 'C5', 'A4', 'B4', 'G#4', 'A4', 'E4',
-          'E5', 'B4', 'C5', 'A4', 'F5', 'E5', 'D#5', 'B4'
-        ];
-        this.notesMap = {
-          'E4': 329.63, 'G#4': 415.30, 'A4': 440.00, 'B4': 493.88,
-          'C5': 523.25, 'D#5': 622.25, 'E5': 659.25, 'F5': 698.46
-        };
-        this.timerId = null;
-        this.nextNoteTime = 0;
-        this.currentStep = 0;
-      }
-
-      init() {
-        if (this.ctx) return;
-        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        
-        // Delay node for spacious creepy-cute echo
-        this.delay = this.ctx.createDelay(1.0);
-        this.delay.delayTime.value = 0.45;
-        
-        this.feedback = this.ctx.createGain();
-        this.feedback.gain.value = 0.35;
-        
-        this.filter = this.ctx.createBiquadFilter();
-        this.filter.type = 'lowpass';
-        this.filter.frequency.value = 1800;
-        
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.15; // Low volume background ambient chimes
-        
-        this.delay.connect(this.feedback);
-        this.feedback.connect(this.filter);
-        this.filter.connect(this.delay);
-        
-        this.delay.connect(this.masterGain);
-        this.masterGain.connect(this.ctx.destination);
-      }
-
-      playNote(freq, time) {
-        if (!this.ctx) return;
-        
-        const osc1 = this.ctx.createOscillator();
-        const osc2 = this.ctx.createOscillator();
-        const gainNode = this.ctx.createGain();
-        
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(freq, time);
-        
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 1.004, time); // detuned chorus effect
-        
-        gainNode.gain.setValueAtTime(0, time);
-        gainNode.gain.linearRampToValueAtTime(0.3, time + 0.01);
-        gainNode.gain.exponentialRampToValueAtTime(0.001, time + 1.5);
-        
-        osc1.connect(gainNode);
-        osc2.connect(gainNode);
-        gainNode.connect(this.ctx.destination); // direct path
-        gainNode.connect(this.delay); // feedback path
-        
-        osc1.start(time);
-        osc2.start(time);
-        
-        osc1.stop(time + 1.6);
-        osc2.stop(time + 1.6);
-      }
-
-      scheduler() {
-        while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
-          const stepNote = this.sequence[this.currentStep];
-          const freq = this.notesMap[stepNote];
-          if (freq) {
-            this.playNote(freq, this.nextNoteTime);
-          }
-          this.nextNoteTime += 0.55; // tempo
-          this.currentStep = (this.currentStep + 1) % this.sequence.length;
-        }
-        this.timerId = setTimeout(() => this.scheduler(), 30);
-      }
-
-      start() {
-        this.init();
-        if (this.ctx.state === 'suspended') {
-          this.ctx.resume();
-        }
-        if (this.isPlaying) return;
-        this.isPlaying = true;
-        this.nextNoteTime = this.ctx.currentTime + 0.05;
-        this.currentStep = 0;
-        this.scheduler();
-      }
-
-      stop() {
-        if (!this.isPlaying) return;
-        this.isPlaying = false;
-        clearTimeout(this.timerId);
-      }
-    }
-
-    const musicBox = new MusicBox();
-
-    // Trigger music on first interaction (browser policy compliance)
-    const handleFirstInteraction = () => {
-      musicBox.start();
-      const musicToggleBtn = document.getElementById('music-toggle');
-      if (musicToggleBtn) {
-        musicToggleBtn.classList.add('playing');
-      }
-      cleanupFirstInteraction();
-    };
-
-    const cleanupFirstInteraction = () => {
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
-    };
-
-    document.addEventListener('click', handleFirstInteraction);
-    document.addEventListener('touchstart', handleFirstInteraction);
-
-    // Music toggle button control
-    const musicToggle = document.getElementById('music-toggle');
-    musicToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      cleanupFirstInteraction();
-      if (musicBox.isPlaying) {
-        musicBox.stop();
-        musicToggle.classList.remove('playing');
-      } else {
-        musicBox.start();
-        musicToggle.classList.add('playing');
-      }
-    });
-
     // Header Scrollspy & Style adjustments
     const header = document.getElementById('header');
     const navLinks = document.querySelectorAll('.nav-links a');
@@ -1971,7 +1776,7 @@
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('portfolio-kawaii-theme', newTheme);
       
-      showToast(newTheme === 'dark' ? '네 어두운 속마음처럼 캄캄한 쿠로미 모드로 바꿨어...' : '헬로키티가 너의 거짓말을 전부 다 지켜보고 있어...');
+      showToast(newTheme === 'dark' ? '쿠로미 야간 모드로 전환되었어요!' : '헬로키티 주간 모드로 전환되었어요!');
     });
     
     // Mobile Drawer Toggle
@@ -2029,7 +1834,7 @@
       const email = document.getElementById('email-value').innerText;
       
       navigator.clipboard.writeText(email).then(() => {
-        showToast('복사했으니까 당장 나한테 이메일 보내, 빨리!');
+        showToast('이메일 주소가 클립보드에 쏘옥 복사되었어요!');
       }).catch(err => {
         console.error('복사 실패:', err);
       });
@@ -2060,7 +1865,7 @@
       
       console.log('문의 접수:', { name, email, message });
       
-      showToast(`${name}, 전송됐으니까 폰 켜두고 대기해. 도망치면 죽음뿐이야.`);
+      showToast(`${name}님의 쪽지가 전송되었습니다! ♥`);
       
       document.getElementById('contact-form').reset();
     }
